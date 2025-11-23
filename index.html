@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVault | High-End Gadgets</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1e293b', // Custom card bg
+                            900: '#0f172a', // Dark background
+                        },
+                        cyan: {
+                            400: '#22d3ee', // Neon accent
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Hide scrollbar for modal content */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none;  scrollbar-width: none; }
+        
+        /* Neon Glow Effect */
+        .neon-shadow:hover {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-white transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 bg-white/80 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold">T</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-800 dark:text-white">Tech<span class="text-cyan-500">Vault</span></span>
+                </div>
+
+                <!-- Search Bar (Hidden on mobile) -->
+                <div class="hidden md:block flex-1 max-w-md mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="Search iPhones, Gaming Laptops..." class="w-full bg-gray-100 dark:bg-slate-800 border-none rounded-full py-2 px-4 pl-10 text-sm focus:ring-2 focus:ring-cyan-400 outline-none transition-all">
+                        <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Icons & Toggle -->
+                <div class="flex items-center gap-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-800 transition-colors">
+                        <!-- Sun Icon -->
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+                        <!-- Moon Icon -->
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    </button>
+                    
+                    <!-- Cart -->
+                    <button class="relative p-2 text-gray-600 dark:text-gray-300 hover:text-cyan-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b border-gray-200 dark:border-slate-700 pb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
+                    Flash Sale: Gaming & Apple
+                </h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-1">Premium used gear. Verified & PTA Approved.</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-2">
+                <button class="px-4 py-2 text-sm bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 rounded-lg border border-cyan-500/50 hover:bg-cyan-500 hover:text-white transition-all">Laptops</button>
+                <button class="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-all">iPhones</button>
+                <button class="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-all">Accessories</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+            <!-- Products will be injected here by JS -->
+        </div>
+
+    </main>
+
+    <!-- Quick View Modal (Hidden by default) -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity opacity-0 modal-backdrop"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <!-- Modal Panel -->
+                <div class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-850 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-4xl opacity-0 scale-95 modal-panel border border-gray-200 dark:border-slate-700">
+                    
+                    <!-- Close Button -->
+                    <button onclick="closeModal()" class="absolute top-4 right-4 z-20 text-gray-400 hover:text-gray-500 dark:hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <!-- Image Side -->
+                        <div class="bg-gray-100 dark:bg-slate-800 p-8 flex items-center justify-center h-full">
+                            <img id="modal-image" src="" alt="Product" class="max-h-80 object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                        </div>
+
+                        <!-- Details Side -->
+                        <div class="p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span id="modal-badge" class="bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded-full">PTA Approved</span>
+                                    <span class="text-xs text-cyan-500 font-semibold border border-cyan-500/30 px-2 rounded-full">Condition: 9.5/10</span>
+                                </div>
+                                <h3 id="modal-title" class="text-2xl font-bold text-gray-900 dark:text-white mb-2"></h3>
+                                <div class="flex items-baseline gap-3 mb-6">
+                                    <span id="modal-price" class="text-3xl font-bold text-cyan-500"></span>
+                                    <span id="modal-old-price" class="text-lg text-gray-400 line-through"></span>
+                                </div>
+
+                                <!-- Specs Grid in Modal -->
+                                <div class="grid grid-cols-2 gap-4 mb-6">
+                                    <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-slate-800/50">
+                                        <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                                        <div class="flex flex-col">
+                                            <span class="text-xs text-gray-500 dark:text-gray-400">Processor</span>
+                                            <span id="modal-cpu" class="font-semibold text-sm dark:text-gray-200"></span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-slate-800/50">
+                                        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                        <div class="flex flex-col">
+                                            <span class="text-xs text-gray-500 dark:text-gray-400">Storage</span>
+                                            <span id="modal-storage" class="font-semibold text-sm dark:text-gray-200"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p id="modal-desc" class="text-gray-600 dark:text-gray-300 text-sm mb-6 leading-relaxed"></p>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold py-3 px-4 rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-cyan-500/30">
+                                    Add to Cart
+                                </button>
+                                <button class="px-4 py-3 border border-gray-300 dark:border-slate-600 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors">
+                                    <svg class="w-6 h-6 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data Source ---
+        const products = [
+            {
+                id: 1,
+                title: "iPhone 14 Pro Max",
+                price: "Rs. 385,000",
+                oldPrice: "Rs. 450,000",
+                img: "https://pngimg.com/uploads/iphone_14/iphone_14_PNG20.png", // Using pngimg for transparent background placeholder
+                cpu: "A16 Bionic",
+                ram: "6GB RAM",
+                storage: "256GB NVMe",
+                battery: "94% Health",
+                desc: "Deep Purple, Factory Unlock. PTA Approved. Slight scratch on bezel, screen pristine. Includes original box and cable.",
+                category: "Mobile",
+                badge: true
+            },
+         
+            
+            {
+                id: 3,
+                title: "MacBook Pro M2",
+                price: "Rs. 310,000",
+                oldPrice: "Rs. 340,000",
+                img: "https://pngimg.com/d/macbook_PNG8.png",
+                cpu: "Apple M2",
+                ram: "8GB Unified",
+                storage: "512GB SSD",
+                battery: "100% Cycles: 12",
+                desc: "Space Grey. Local warranty remaining till Dec 2025. Absolutely minimal usage.",
+                category: "Laptop",
+                badge: false
+            },
+
+        ];
+
+        // --- Render Products ---
+        const productGrid = document.getElementById('product-grid');
+
+        products.forEach(product => {
+            const badgeHTML = product.badge 
+                ? `<span class="absolute top-3 right-3 bg-green-100 text-green-800 rounded-full px-2 py-1 text-xs font-bold z-10 shadow-sm">PTA Approved</span>` 
+                : '';
+
+            const cardHTML = `
+                <div class="group bg-white dark:bg-slate-850 rounded-2xl border border-gray-200 dark:border-slate-700 overflow-hidden hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 flex flex-col h-full neon-shadow">
+                    
+                    <!-- Image Area -->
+                    <div class="relative h-56 bg-gray-100 dark:bg-slate-800/50 p-6 flex items-center justify-center overflow-hidden">
+                        ${badgeHTML}
+                        <img src="${product.img}" alt="${product.title}" class="h-full w-auto object-contain transform group-hover:scale-110 transition-transform duration-500">
+                        
+                        <!-- Quick View Button Overlay -->
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+                            <button onclick="openModal(${product.id})" class="bg-white text-slate-900 px-4 py-2 rounded-full font-semibold hover:bg-cyan-400 hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white line-clamp-1">${product.title}</h3>
+                        </div>
+                        
+                        <!-- Specs Row (Icons) -->
+                        <div class="flex items-center gap-4 mb-4 text-gray-500 dark:text-gray-400 text-xs">
+                            <div class="flex items-center gap-1" title="Storage">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                                <span>${product.storage}</span>
+                            </div>
+                            <div class="flex items-center gap-1" title="RAM">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span>${product.ram}</span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Action -->
+                        <div class="mt-auto flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-400 line-through">${product.oldPrice}</p>
+                                <p class="text-xl font-bold text-cyan-600 dark:text-cyan-400">${product.price}</p>
+                            </div>
+                            <button class="p-2 bg-gray-100 dark:bg-slate-700 rounded-lg hover:bg-cyan-500 hover:text-white transition-colors text-gray-600 dark:text-gray-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            productGrid.innerHTML += cardHTML;
+        });
+
+        // --- Dark Mode Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Check local storage or system preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            // Toggle icons
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+
+            // Toggle class
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('quick-view-modal');
+        const backdrop = modal.querySelector('.modal-backdrop');
+        const panel = modal.querySelector('.modal-panel');
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+
+            // Populate Data
+            document.getElementById('modal-image').src = product.img;
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-price').innerText = product.price;
+            document.getElementById('modal-old-price').innerText = product.oldPrice;
+            document.getElementById('modal-desc').innerText = product.desc;
+            document.getElementById('modal-cpu').innerText = product.cpu;
+            document.getElementById('modal-storage').innerText = product.storage;
+            
+            // Toggle PTA badge
+            const badge = document.getElementById('modal-badge');
+            if(product.badge) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Show Modal with animation
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'scale-95');
+                panel.classList.add('opacity-100', 'scale-100');
+            }, 10);
+            
+            document.body.classList.add('overflow-hidden'); // Prevent background scrolling
+        }
+
+        function closeModal() {
+            // Hide animation
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('opacity-100', 'scale-100');
+            panel.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        // Close when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.classList.contains('modal-backdrop')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
